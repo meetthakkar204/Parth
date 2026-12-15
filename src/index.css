@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ivory: #f8f5ec;
+    --ivory-card: #fdfbf6;
+    --champagne: #e6dcc8;
+    --maroon: #7a2e3a;
+    --maroon-deep: #551e27;
+    --gold: #c9a76a;
+    --gold-dark: #8a6b36;
+    --gold-light: #efe0be;
+    --ink: #2d181c;
+    --ink-muted: #695054;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Jost', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+    background-color: var(--ivory);
+    color: var(--ink);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--ivory);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #e6dcc8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #7a2e3a;
+    border-radius: 9999px;
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', Georgia, serif;
+}
+
+.font-calligraphy {
+  font-family: 'Great Vibes', 'Cormorant Garamond', 'Noto Serif Gujarati', cursive;
+}
+
+.font-gujarati {
+  font-family: 'Noto Sans Gujarati', 'Noto Serif Gujarati', system-ui, sans-serif;
+}
+
+.font-gujarati-serif {
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+}
+
+.eyebrow {
+  font-family: 'Jost', 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+  }
+}
+
+/* Surface gradients */
+.bg-hero {
+  background:
+    radial-gradient(at 50% 95%, rgba(201, 167, 106, 0.24) 0%, transparent 62%),
+    linear-gradient(135deg, #f8f5ec 0%, #efe8d8 48%, #e6dcc8 100%);
+}
+
+.bg-aurora-light {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(201, 167, 106, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(122, 46, 58, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #f8f5ec 0%, #f4efe2 50%, #f9f5eb 100%);
+}
+
+.bg-festive {
+  background:
+    radial-gradient(at 50% 0%, rgba(201, 167, 106, 0.18) 0%, transparent 62%),
+    linear-gradient(180deg, #7a2e3a 0%, #551e27 100%);
+}
+
+.bg-champagne {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(201, 167, 106, 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, #efe8d8 0%, #e6dcc8 100%);
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #8a6b36 0%, #c9a76a 45%, #efe0be 65%, #9b783d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature double-line inset border cards */
+.festive-card {
+  position: relative;
+  background-color: #fdfbf6;
+  border: 1px solid #c9a76a;
+  box-shadow:
+    inset 0 0 0 5px #fdfbf6,
+    inset 0 0 0 6px rgba(122, 46, 58, 0.34),
+    0 14px 28px -20px rgba(122, 46, 58, 0.35);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.festive-card:hover {
+  transform: translateY(-3px);
+  border-color: #7a2e3a;
+  box-shadow:
+    inset 0 0 0 5px #fdfbf6,
+    inset 0 0 0 6px rgba(122, 46, 58, 0.5),
+    0 20px 36px -20px rgba(122, 46, 58, 0.42);
+}
+
+/* Jharokha arched event card */
+.arch-card {
+  position: relative;
+  background-color: #fdfbf6;
+  border: 1px solid #c9a76a;
+  border-radius: 9rem 9rem 1.25rem 1.25rem;
+  box-shadow:
+    inset 0 0 0 5px #fdfbf6,
+    inset 0 0 0 6px rgba(122, 46, 58, 0.34),
+    0 14px 28px -20px rgba(122, 46, 58, 0.32);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.arch-card:hover {
+  transform: translateY(-5px);
+  border-color: #7a2e3a;
+  box-shadow:
+    inset 0 0 0 5px #fdfbf6,
+    inset 0 0 0 6px rgba(122, 46, 58, 0.55),
+    0 22px 38px -18px rgba(122, 46, 58, 0.45);
+}
+
+.btn-festive {
+  background: linear-gradient(135deg, #7a2e3a 0%, #551e27 100%);
+  color: #f8f5ec;
+  border: 1px solid rgba(201, 167, 106, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.btn-festive:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -10px rgba(85, 30, 39, 0.65);
+  filter: brightness(1.06);
+}
+
+.btn-outline-festive {
+  background-color: rgba(253, 251, 246, 0.8);
+  color: #7a2e3a;
+  border: 1px solid #c9a76a;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-outline-festive:hover {
+  background-color: #7a2e3a;
+  color: #f8f5ec;
+  border-color: #7a2e3a;
+  transform: translateY(-1px);
+}
+
+/* Blend cream-ground illustrations seamlessly into ivory surfaces */
+.illustration-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Animations */
+@keyframes toranSwing {
+  0%, 100% {
+    transform: rotate(-0.45deg);
+  }
+  50% {
+    transform: rotate(0.45deg);
+  }
+}
+
+.toran-swing {
+  transform-origin: top center;
+  animation: toranSwing 6.5s ease-in-out infinite;
+}
+
+@keyframes mandalaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mandala-spin {
+  animation: mandalaSpin 140s linear infinite;
+}
+
+.mandala-spin-reverse {
+  animation: mandalaSpin 170s linear infinite reverse;
+}
+
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-soft {
+  animation: floatSoft 5s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 224, 190, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(239, 224, 190, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 224, 190, 0);
+  }
+}
+
+.seal-pulse {
+  animation: sealPulse 2.6s ease-out infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.72;
+  }
+  90% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--petal-sway, 40px), 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.ambient-petal {
+  animation: petalFall var(--petal-duration, 18s) linear var(--petal-delay, 0s) infinite;
+}
+
+/* Scroll reveal utility */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toran-swing,
+  .mandala-spin,
+  .mandala-spin-reverse,
+  .float-soft,
+  .seal-pulse,
+  .ambient-petal {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
