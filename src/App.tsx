@@ -127,8 +127,8 @@ export function App() {
         <HeroSection lang={lang} />
         <CoupleSection lang={lang} />
         <CountdownSection lang={lang} />
-        <EventsSection lang={lang} />
         <YagnopavitSection lang={lang} />
+        <EventsSection lang={lang} />
         <VenuesSection lang={lang} />
         <FamilySection lang={lang} />
       </main>

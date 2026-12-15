@@ -181,6 +181,25 @@ export const EventMotifIcon: React.FC<{ type: EventItem['iconType']; className?:
           <path d="M18 20 Q20 14 24 15 Q28 14 30 20" stroke="#4D7C4D" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
       );
+    case 'yagnopavit':
+      return (
+        <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="#C9A76A" strokeWidth="1.2" fill="#F8F5EC" />
+          <ellipse cx="24" cy="24" rx="8" ry="12" transform="rotate(-28 24 24)" stroke="#7A2E3A" strokeWidth="1.8" />
+          <ellipse cx="24" cy="24" rx="5.5" ry="9.5" transform="rotate(-28 24 24)" stroke="#C9A76A" strokeWidth="1.1" strokeDasharray="2 2" />
+          <circle cx="24" cy="13.5" r="2" fill="#D98A2B" />
+        </svg>
+      );
+    case 'kashi':
+      return (
+        <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="#C9A76A" strokeWidth="1.2" fill="#F8F5EC" />
+          <path d="M14 23 C14 16 18.5 13 24 13 C29.5 13 34 16 34 23 Z" fill="#C9A76A" fillOpacity="0.3" stroke="#7A2E3A" strokeWidth="1.6" />
+          <path d="M24 13 V35" stroke="#7A2E3A" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M24 35 C24 36.5 26 36.5 26 35" stroke="#7A2E3A" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="24" cy="11.5" r="1.5" fill="#7A2E3A" />
+        </svg>
+      );
     case 'feast':
       return (
         <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">

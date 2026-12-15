@@ -126,6 +126,11 @@ export const EventsSection: React.FC<EventsSectionProps> = ({ lang }) => {
                         type={ev.iconType}
                         className="w-14 h-14 mb-4 transition-transform duration-500 hover:scale-110"
                       />
+                      {(ev.badgeEn || ev.badgeGu) && (
+                        <span className="mb-2 inline-block rounded-full border border-[#C9A76A]/80 bg-[#F8F5EC] px-3 py-0.5 text-[11px] font-medium text-[#7A2E3A] font-gujarati">
+                          {lang === 'gu' ? ev.badgeGu : ev.badgeEn}
+                        </span>
+                      )}
                       <h4
                         className={
                           lang === 'gu'

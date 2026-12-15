@@ -9,7 +9,19 @@ export interface EventItem {
   timeEn: string;
   timeGu: string;
   venueId: 'deepak' | 'gk-parekh' | 'rk-mangalam';
-  iconType: 'music' | 'mandap' | 'kalash' | 'feast' | 'haldi' | 'garba' | 'jaan' | 'hastamelap';
+  iconType:
+    | 'music'
+    | 'mandap'
+    | 'kalash'
+    | 'yagnopavit'
+    | 'kashi'
+    | 'feast'
+    | 'haldi'
+    | 'garba'
+    | 'jaan'
+    | 'hastamelap';
+  badgeEn?: string;
+  badgeGu?: string;
   highlight?: boolean;
 }
 
@@ -128,7 +140,7 @@ export const WEDDING_DATA = {
       occasionsEn: [
         'Mandap Muhurat · 7:31 AM',
         'Grah Shanti · 9:05 AM',
-        'Yagnopavit Sanskar (Jeel) · 10:35 AM',
+        'Yagnopavit Sanskar (Jill) · 10:35 AM',
         'Bhojan Samarambh · 12:30 PM',
         'Haldi · 6:00 PM',
         'Raas Garba · 7:00 PM – 10:00 PM',
@@ -192,8 +204,8 @@ export const WEDDING_DATA = {
       dayEn: 'Monday',
       dateGu: 'તા. ૧-૨-૨૦૨૭',
       dayGu: 'સોમવાર',
-      bannerEn: 'Sacred Rituals, Feast, Haldi & Garba',
-      bannerGu: 'માંગલિક વિધિઓ, ભોજન સમારંભ અને રાસ ગરબા',
+      bannerEn: 'Sacred Rituals, Yagnopavit, Feast, Haldi & Garba',
+      bannerGu: 'માંગલિક વિધિઓ, યજ્ઞોપવિત, ભોજન સમારંભ અને રાસ ગરબા',
       events: [
         {
           id: 'mandap-muhurat',
@@ -216,6 +228,32 @@ export const WEDDING_DATA = {
           timeGu: 'સવારે ૯-૦૫ કલાકે',
           venueId: 'gk-parekh',
           iconType: 'kalash',
+        },
+        {
+          id: 'yagnopavit-vidhi',
+          nameEn: 'Yagnopavit Sanskar Vidhi',
+          nameGu: 'યજ્ઞો પવિત સંસ્કાર વિધી',
+          subtitleEn: 'Sacred Thread Ceremony of Chir. Jeel',
+          subtitleGu: 'ચિ. જીલનો પાવન ઉપનયન સંસ્કાર',
+          timeEn: '10:35 AM',
+          timeGu: 'સવારે ૧૦-૩૫ કલાકે',
+          venueId: 'gk-parekh',
+          iconType: 'yagnopavit',
+          badgeEn: 'Chir. Jeel',
+          badgeGu: 'ચિ. જીલ',
+        },
+        {
+          id: 'kashi-prayan',
+          nameEn: 'Kashi Prayan',
+          nameGu: 'કાશી પ્રયાણ',
+          subtitleEn: 'Traditional Ceremonial Procession of Chir. Jeel',
+          subtitleGu: 'ચિ. જીલનું માંગલિક કાશી પ્રયાણ',
+          timeEn: '11:11 AM',
+          timeGu: 'સવારે ૧૧-૧૧ કલાકે',
+          venueId: 'gk-parekh',
+          iconType: 'kashi',
+          badgeEn: 'Chir. Jeel',
+          badgeGu: 'ચિ. જીલ',
         },
         {
           id: 'bhojan-samarambh',
@@ -365,7 +403,7 @@ export const WEDDING_DATA = {
     snehathiSatkarsheLeftEn: [
       'Shri Jigneshbhai Bhupatbhai Pajwani',
       'Shri Sumit Arvindbhai Pajwani',
-      'Ku. Jeel Jitendrabhai Pajwani',
+      'Ku. Jill Jitendrabhai Pajwani',
     ],
     snehathiSatkarsheRightEn: [
       'A.Sau. Rinkuben Jigneshbhai Pajwani',
