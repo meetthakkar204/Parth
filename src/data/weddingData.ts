@@ -121,7 +121,7 @@ export const WEDDING_DATA = {
       nameEn: 'Deepak Memorial Hall',
       nameGu: 'દિપક મેમોરીયલ હોલ',
       roleEn: 'Saanjina Geet Venue · 31 Jan',
-      roleGu: 'સાંજીના ગીતનું શુભ સ્થળ · ૩૧ જાન્યુ.',
+      roleGu: 'સાંજીના ગીતનું શુભ સ્થળ · ૩૧ જાન્યુઆરી ',
       addressEn: 'Sanskar Mandal Chowk, Bhavnagar, Gujarat',
       addressGu: 'સંસ્કાર મંડળ ચોક, ભાવનગર.',
       occasionsEn: ['Saanjina Geet (3:00 PM – 6:00 PM)'],
@@ -134,7 +134,7 @@ export const WEDDING_DATA = {
       nameEn: 'G.K. Parekh Banquet Hall',
       nameGu: 'જી.કે. પારેખ બેન્કવેટ હોલ',
       roleEn: 'Pre-Wedding Rituals, Feast & Yagnopavit · 1 Feb',
-      roleGu: 'મંડપ મુહુર્ત, ભોજન, રાસ ગરબા અને યજ્ઞોપવિત · ૧ ફેબ્રુ.',
+      roleGu: 'મંડપ મુહુર્ત, ભોજન, રાસ ગરબા અને યજ્ઞોપવિત · ૧ ફેબ્રુઆરી',
       addressEn: 'Beside Skyway Hotel, Ring Road, Bhavnagar, Gujarat',
       addressGu: 'સ્કાયવે હોટલની બાજુમાં, રીંગ રોડ, ભાવનગર.',
       occasionsEn: [
@@ -161,7 +161,7 @@ export const WEDDING_DATA = {
       nameEn: 'R.K. Mangalam Hall',
       nameGu: 'આર.કે. મંગલમ હોલ',
       roleEn: 'Shubh Lagna Sthal · 2 Feb',
-      roleGu: 'શુભ લગ્ન સ્થળ · ૨ ફેબ્રુ.',
+      roleGu: 'શુભ લગ્ન સ્થળ · ૨ ફેબ્રુઆરી',
       addressEn: 'Beside Shrinathji Nagar, Bharatnagar, Bhavnagar, Gujarat',
       addressGu: 'શ્રી નાથાજીનગર બાજુમાં, ભરતનગર, ભાવનગર.',
       occasionsEn: ['Jaan Prasthan · 7:31 AM', 'Hastamelap · 11:35 AM'],
@@ -393,7 +393,7 @@ export const WEDDING_DATA = {
     snehathiSatkarsheLeftGu: [
       'શ્રી જીગ્નેશભાઈ ભુપતભાઈ પજવાણી',
       'શ્રી સુમીત અરવીંદભાઈ પજવાણી',
-      'કુ. જીલ જીતેન્દ્રભાઈ પજવાણી',
+      'જીલ જીતેન્દ્રભાઈ પજવાણી',
     ],
     snehathiSatkarsheRightGu: [
       'અ.સૌ. રીન્કુબેન જીગ્નેશભાઈ પજવાણી',
@@ -403,7 +403,7 @@ export const WEDDING_DATA = {
     snehathiSatkarsheLeftEn: [
       'Shri Jigneshbhai Bhupatbhai Pajwani',
       'Shri Sumit Arvindbhai Pajwani',
-      'Ku. Jill Jitendrabhai Pajwani',
+      'Jill Jitendrabhai Pajwani',
     ],
     snehathiSatkarsheRightEn: [
       'A.Sau. Rinkuben Jigneshbhai Pajwani',
