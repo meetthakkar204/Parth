@@ -10,16 +10,16 @@ export interface EventItem {
   timeGu: string;
   venueId: 'deepak' | 'gk-parekh' | 'rk-mangalam';
   iconType:
-    | 'music'
-    | 'mandap'
-    | 'kalash'
-    | 'yagnopavit'
-    | 'kashi'
-    | 'feast'
-    | 'haldi'
-    | 'garba'
-    | 'jaan'
-    | 'hastamelap';
+  | 'music'
+  | 'mandap'
+  | 'kalash'
+  | 'yagnopavit'
+  | 'kashi'
+  | 'feast'
+  | 'haldi'
+  | 'garba'
+  | 'jaan'
+  | 'hastamelap';
   badgeEn?: string;
   badgeGu?: string;
   highlight?: boolean;
@@ -426,7 +426,7 @@ export const WEDDING_DATA = {
       'Jitendrabhai Mansukhbhai Pajwani',
     ],
     residenceAddressGu: 'પંચાયત ઓફિસ પાછળ, મુ. અધેવાડા, તા. જી. ભાવનગર.',
-    residenceAddressEn: 'Behind Panchayat Office, Adhevada (Aghavada), Ta. Dist. Bhavnagar, Gujarat',
+    residenceAddressEn: 'Behind Panchayat Office, Adhevada , Ta. Dist. Bhavnagar, Gujarat',
     phones: [
       {
         displayEn: '+91 99259 54503',
