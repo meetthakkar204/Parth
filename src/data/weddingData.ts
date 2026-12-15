@@ -84,7 +84,7 @@ export const WEDDING_DATA = {
     fullGu: 'તા. ૨-૨-૨૦૨૭, મંગળવાર',
     samvatEn: 'Vikram Samvat 2083 · Posh Vad Agiyaras · Tuesday, 2 Feb 2027',
     samvatGu: 'સંવત ૨૦૮૩ · પોષ વદ અગિયારસ, મંગળવાર · તા. ૨-૨-૨૦૨૭',
-    locationEn: 'Adhevada (Aghavada), Bhavnagar, Gujarat',
+    locationEn: 'Adhevada , Bhavnagar, Gujarat',
     locationGu: 'મુ. અધેવાડા, તા. જી. ભાવનગર, ગુજરાત',
   },
 
@@ -150,8 +150,8 @@ export const WEDDING_DATA = {
       nameGu: 'આર.કે. મંગલમ હોલ',
       roleEn: 'Shubh Lagna Sthal · 2 Feb',
       roleGu: 'શુભ લગ્ન સ્થળ · ૨ ફેબ્રુ.',
-      addressEn: 'Beside Shrinathji Society, Bharatnagar, Bhavnagar, Gujarat',
-      addressGu: 'શ્રીનાથજી સોસાયટીની બાજુમાં, ભરતનગર, ભાવનગર.',
+      addressEn: 'Beside Shrinathji Nagar, Bharatnagar, Bhavnagar, Gujarat',
+      addressGu: 'શ્રી નાથાજીનગર બાજુમાં, ભરતનગર, ભાવનગર.',
       occasionsEn: ['Jaan Prasthan · 7:31 AM', 'Hastamelap · 11:35 AM'],
       occasionsGu: ['જાન પ્રસ્થાન · સવારે ૭-૩૧', 'હસ્તમેળાપ · સવારે ૧૧-૩૫'],
       mapsUrl:
