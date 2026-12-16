@@ -1,59 +1,73 @@
 /**
- * Gentle Web Audio API ambient Indian classical soundscape (Raag Bhupali pentatonic chimes + soft tanpura drone).
+ * Background wedding music player using HTML5 Audio.
+ * Plays `/music/wedding-bg.mp3` in a loop with smooth fade-in and fade-out.
  * Only starts when explicitly triggered by a user click (never autoplays).
  */
 class WeddingMusicEngine {
-  private ctx: AudioContext | null = null;
-  private masterGain: GainNode | null = null;
-  private droneOscs: OscillatorNode[] = [];
-  private noteTimer: number | null = null;
+  private audio: HTMLAudioElement | null = null;
+  private fadeTimer: number | null = null;
   private playing = false;
+  private readonly targetVolume = 0.45;
 
-  // Raag Bhupali (Sa, Re, Ga, Pa, Dha, Sa') in C#4 base (~277.18 Hz)
-  private readonly scaleHz = [277.18, 311.13, 349.23, 415.30, 466.16, 554.37, 622.25, 698.46];
-  private readonly melodyPattern = [0, 2, 3, 4, 5, 4, 3, 2, 1, 2, 3, 0, 4, 5, 6, 5, 3, 2, 1, 0];
-  private step = 0;
+  private getAudio(): HTMLAudioElement {
+    if (!this.audio) {
+      const el = new Audio('/music/wedding-bg.mp3');
+      el.loop = true;
+      el.preload = 'auto';
+      el.volume = 0;
+      this.audio = el;
+    }
+    return this.audio;
+  }
+
+  private clearFade() {
+    if (this.fadeTimer !== null) {
+      window.clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
+    }
+  }
+
+  private fadeVolume(to: number, durationMs: number, onComplete?: () => void) {
+    this.clearFade();
+    const audio = this.audio;
+    if (!audio) {
+      onComplete?.();
+      return;
+    }
+
+    const from = audio.volume;
+    const steps = 20;
+    const stepMs = Math.max(15, Math.floor(durationMs / steps));
+    let currentStep = 0;
+
+    this.fadeTimer = window.setInterval(() => {
+      currentStep += 1;
+      const progress = Math.min(1, currentStep / steps);
+      audio.volume = Math.max(0, Math.min(1, from + (to - from) * progress));
+
+      if (progress >= 1) {
+        this.clearFade();
+        onComplete?.();
+      }
+    }, stepMs);
+  }
 
   public start(): boolean {
     if (this.playing) return true;
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioCtx) return false;
+      const audio = this.getAudio();
+      this.clearFade();
+      audio.volume = 0;
 
-      if (!this.ctx) {
-        this.ctx = new AudioCtx();
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          this.playing = false;
+        });
       }
-      if (this.ctx.state === 'suspended') {
-        void this.ctx.resume();
-      }
-
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
-      this.masterGain.gain.exponentialRampToValueAtTime(0.14, this.ctx.currentTime + 1.8);
-      this.masterGain.connect(this.ctx.destination);
-
-      // Soft warm drone (Sa & Pa)
-      const droneFreqs = [138.59, 207.65];
-      this.droneOscs = droneFreqs.map((freq, idx) => {
-        const osc = this.ctx!.createOscillator();
-        const gain = this.ctx!.createGain();
-        const filter = this.ctx!.createBiquadFilter();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, this.ctx!.currentTime);
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(420, this.ctx!.currentTime);
-
-        gain.gain.setValueAtTime(idx === 0 ? 0.16 : 0.09, this.ctx!.currentTime);
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.masterGain!);
-        osc.start();
-        return osc;
-      });
 
       this.playing = true;
-      this.scheduleNextNote();
+      this.fadeVolume(this.targetVolume, 1200);
       return true;
     } catch {
       this.playing = false;
@@ -61,73 +75,16 @@ class WeddingMusicEngine {
     }
   }
 
-  private scheduleNextNote() {
-    if (!this.playing || !this.ctx || !this.masterGain) return;
-
-    const noteIdx = this.melodyPattern[this.step % this.melodyPattern.length];
-    this.step += 1;
-    const freq = this.scaleHz[noteIdx];
-
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const harmonic = this.ctx.createOscillator();
-    const noteGain = this.ctx.createGain();
-
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
-
-    harmonic.type = 'sine';
-    harmonic.frequency.setValueAtTime(freq * 2, now);
-
-    const harmonicGain = this.ctx.createGain();
-    harmonicGain.gain.setValueAtTime(0.06, now);
-
-    noteGain.gain.setValueAtTime(0.0001, now);
-    noteGain.gain.linearRampToValueAtTime(0.22, now + 0.06);
-    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-
-    osc.connect(noteGain);
-    harmonic.connect(harmonicGain);
-    harmonicGain.connect(noteGain);
-    noteGain.connect(this.masterGain);
-
-    osc.start(now);
-    harmonic.start(now);
-    osc.stop(now + 2.5);
-    harmonic.stop(now + 2.5);
-
-    const delayMs = this.step % 4 === 0 ? 1550 : 1050;
-    this.noteTimer = window.setTimeout(() => this.scheduleNextNote(), delayMs);
-  }
-
   public stop() {
     this.playing = false;
-    if (this.noteTimer !== null) {
-      clearTimeout(this.noteTimer);
-      this.noteTimer = null;
-    }
-    if (this.ctx && this.masterGain) {
-      const now = this.ctx.currentTime;
-      try {
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.001), now);
-        this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-      } catch {
-        // ignore audio context ramp errors
+    const audio = this.audio;
+    if (!audio) return;
+
+    this.fadeVolume(0, 450, () => {
+      if (!this.playing) {
+        audio.pause();
       }
-    }
-    const oscsToStop = this.droneOscs;
-    this.droneOscs = [];
-    window.setTimeout(() => {
-      oscsToStop.forEach((osc) => {
-        try {
-          osc.stop();
-          osc.disconnect();
-        } catch {
-          // ignore
-        }
-      });
-    }, 500);
+    });
   }
 
   public isPlaying() {
