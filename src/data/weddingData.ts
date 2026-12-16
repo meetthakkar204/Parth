@@ -414,8 +414,8 @@ export const WEDDING_DATA = {
       'કંકુ છાંટી પાઠવી કંકોત્રી, આપ સ્નેહથી સ્વીકારજો, પ્રસંગ આપનો સમજી અમ આંગણું દીપાવજો...',
     tahukoChildrenGu:
       'શ્યામ, દેવ, શિવાંગી, ગ્રંથ, હેમ, કેશ્વી, નંદીકા, હેનીલ, આનંદી, ક્રિશા, જિવાંશ, જેશ્વી',
-    noGiftNoteGu: 'ગીફ્ટ તેમજ ચાંદલા પ્રથા બંધ છે.',
-    noGiftNoteEn: 'Kindly no gifts or cash envelopes (Chandla) — your presence and blessings are our greatest treasure.',
+    noGiftNoteGu: 'ચાંદલા પ્રથા બંધ છે.',
+    noGiftNoteEn: 'Kindly no cash envelopes (Chandla) — your presence and blessings are our greatest treasure.',
     firm: 'Wromip Industries LLP, Ahmedabad.',
     nimantrakGu: [
       'ધર્મેશભાઈ મનસુખભાઈ પજવાણી',
